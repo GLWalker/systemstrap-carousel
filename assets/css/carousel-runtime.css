@@ -1,0 +1,461 @@
+/**
+ * System Carousel Variation (Splide.js Integration)
+ *
+ * Editor fallback plus frontend carousel presentation for SystemStrap Group variations.
+ */
+
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi) {
+    --system-carousel-content-size: var(--wp--style--global--content-size, 1040px);
+    --system-carousel-wide-size: var(--wp--style--global--wide-size, 1200px);
+    --system-carousel-thumb-gutter: var(--wp--preset--spacing--20, 1rem);
+    --system-carousel-thumb-preferred-width: var(--wp--custom--thumbnail-width, 150px);
+    --system-carousel-thumb-rendered-width: var(--system-carousel-thumb-preferred-width);
+    --system-carousel-underflow-width: 100%;
+    --system-carousel-thumb-width: var(--system-carousel-thumb-rendered-width);
+    --system-carousel-content-justify: center;
+}
+
+:is(.is-style-system-carousel-auto,
+    .is-style-system-carousel-multi).is-system-thumb-medium {
+    --system-carousel-thumb-preferred-width: var(--wp--custom--medium-width, 300px);
+}
+
+/* ==========================================================================
+   Editor Fallback (Before Splide Initializes)
+   ========================================================================== */
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi):not(.is-initialized) {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    gap: var(--wp--preset--spacing--30);
+    padding-bottom: 1rem;
+}
+
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi):not(.is-initialized)::-webkit-scrollbar {
+    display: none;
+}
+
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi):not(.is-initialized)>.wp-block-group__inner-container,
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi):not(.is-initialized) .block-editor-block-list__layout {
+    display: contents;
+}
+
+.is-style-system-carousel:not(.is-initialized)>*,
+.is-style-system-carousel:not(.is-initialized)>.wp-block-group__inner-container>*,
+.is-style-system-carousel:not(.is-initialized) .block-editor-block-list__layout>.block-editor-block-list__block {
+    scroll-snap-align: start;
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    min-width: 0 !important;
+}
+
+:is(.is-style-system-carousel-auto,
+    .is-style-system-carousel-multi):not(.is-initialized)>*,
+:is(.is-style-system-carousel-auto,
+    .is-style-system-carousel-multi):not(.is-initialized)>.wp-block-group__inner-container>*,
+:is(.is-style-system-carousel-auto,
+    .is-style-system-carousel-multi):not(.is-initialized) .block-editor-block-list__layout>.block-editor-block-list__block {
+    scroll-snap-align: start;
+    flex: 0 0 calc((100% - (var(--wp--preset--spacing--30) * 2)) / 3);
+    max-width: calc((100% - (var(--wp--preset--spacing--30) * 2)) / 3);
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    min-width: 0 !important;
+}
+
+.is-content-justification-left :is(.is-style-system-carousel-auto,
+    .is-style-system-carousel-multi):not(.is-initialized) {
+    justify-content: flex-start !important;
+}
+
+.is-content-justification-center :is(.is-style-system-carousel-auto,
+    .is-style-system-carousel-multi):not(.is-initialized) {
+    justify-content: center !important;
+}
+
+.is-content-justification-right :is(.is-style-system-carousel-auto,
+    .is-style-system-carousel-multi):not(.is-initialized) {
+    justify-content: flex-end !important;
+}
+
+.is-content-justification-space-between :is(.is-style-system-carousel-auto,
+    .is-style-system-carousel-multi):not(.is-initialized) {
+    justify-content: space-between !important;
+}
+
+.is-style-system-carousel-auto.is-system-thumb-thumbnail:not(.is-initialized) .wp-block-image {
+    inline-size: min(100%, var(--wp--custom--thumbnail-width, 150px));
+    max-inline-size: var(--wp--custom--thumbnail-width, 150px);
+    margin-inline: auto;
+}
+
+.is-style-system-carousel-auto.is-system-thumb-medium:not(.is-initialized) .wp-block-image {
+    inline-size: min(100%, var(--wp--custom--medium-width, 300px));
+    max-inline-size: var(--wp--custom--medium-width, 300px);
+    margin-inline: auto;
+}
+
+/* ==========================================================================
+   Splide Structural Overrides
+   ========================================================================== */
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi).splide {
+    padding-bottom: calc(var(--carousel-button-size, 44px) + var(--carousel-nav-gap, 1rem)) !important;
+}
+
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi).splide .splide__track {
+    overflow: hidden !important;
+    padding-top: var(--wp--preset--spacing--20, 1rem) !important;
+    padding-bottom: var(--wp--preset--spacing--20, 1rem) !important;
+    margin-top: calc(var(--wp--preset--spacing--20, 1rem) * -1) !important;
+    margin-bottom: calc(var(--wp--preset--spacing--20, 1rem) * -1) !important;
+}
+
+:is(.is-style-system-carousel-auto,
+    .is-style-system-carousel-multi).splide:not(.is-system-thumbnail-carousel) .splide__track {
+    padding-inline: var(--wp--preset--spacing--20, 1rem) !important;
+    margin-inline: calc(var(--wp--preset--spacing--20, 1rem) * -1) !important;
+}
+
+.is-style-system-carousel.splide .splide__track {
+    margin-inline: calc(var(--wp--preset--spacing--20, 1rem) * -1) !important;
+}
+
+/* ==========================================================================
+   Shared Slide Containment
+   ========================================================================== */
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi).splide .splide__list {
+    display: flex !important;
+}
+
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi).splide .splide__slide {
+    min-inline-size: 0 !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+    display: block;
+    overflow: visible;
+}
+
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi).splide .splide__slide>* {
+    box-sizing: border-box !important;
+    max-inline-size: 100%;
+}
+
+/* ==========================================================================
+   Standard Single-Slide Carousel
+   ========================================================================== */
+.is-style-system-carousel.splide .splide__slide {
+    padding-inline: var(--wp--preset--spacing--20, 1rem) !important;
+}
+
+.is-style-system-carousel.splide .splide__slide>.wp-block-cover,
+.is-style-system-carousel.splide .splide__slide>.wp-block-image {
+    inline-size: 100% !important;
+    max-inline-size: 100% !important;
+}
+
+/* ==========================================================================
+   Thumbnail Carousel
+   ========================================================================== */
+.is-style-system-carousel-auto.is-system-thumbnail-carousel .splide__list {
+    align-items: flex-start;
+}
+
+.is-style-system-carousel-auto.is-system-thumbnail-carousel.is-thumbs-underflow .splide__track {
+    max-inline-size: var(--system-carousel-underflow-width);
+    margin-inline: auto !important;
+}
+
+.is-style-system-carousel-auto.is-system-thumbnail-carousel.is-thumbs-underflow .splide__list {
+    justify-content: flex-start !important;
+}
+
+.is-style-system-carousel-auto.is-system-thumbnail-carousel:not(.is-thumbs-underflow) .splide__list {
+    justify-content: flex-start !important;
+}
+
+.is-style-system-carousel-auto.is-system-thumbnail-carousel .splide__slide {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.is-style-system-carousel-auto.is-system-thumbnail-carousel .splide__slide>* {
+    inline-size: min(100%, var(--system-carousel-thumb-rendered-width));
+    max-inline-size: 100%;
+}
+
+.is-style-system-carousel-auto.is-system-thumbnail-carousel .wp-block-image {
+    inline-size: min(100%, var(--system-carousel-thumb-rendered-width));
+    max-inline-size: var(--system-carousel-thumb-preferred-width);
+    margin-inline: auto;
+}
+
+.is-style-system-carousel-auto.is-system-thumbnail-carousel .wp-block-image img {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    block-size: auto;
+}
+
+/* ==========================================================================
+   Cover and Group Handling
+   ========================================================================== */
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi).splide .splide__slide>.wp-block-cover {
+    max-inline-size: 100% !important;
+}
+
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi).splide .splide__slide .wp-block-cover {
+    isolation: isolate;
+}
+
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi).splide .splide__slide .wp-block-cover>.wp-block-cover__image-background,
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi).splide .splide__slide .wp-block-cover>.wp-block-cover__video-background,
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi).splide .splide__slide .wp-block-cover>.wp-block-cover__background {
+    border-radius: inherit !important;
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+    mask-image: radial-gradient(white, black);
+}
+
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi).splide .splide__slide>.wp-block-group {
+    min-inline-size: 0;
+}
+
+/* ==========================================================================
+   Pagination
+   ========================================================================== */
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi).splide .splide__pagination {
+    bottom: calc((var(--carousel-button-size, 44px) - 10px) / 2) !important;
+}
+
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi).splide .splide__pagination__page {
+    width: 10px;
+    height: 10px;
+    background: transparent;
+    border: var(--wp--custom--border-width, 1px) solid var(--wp--custom--system-ui-border-color);
+    box-shadow: var(--wp--custom--shadow);
+}
+
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi).splide .splide__pagination__page.is-active,
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi).splide .splide__pagination__page:hover,
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi).splide .splide__pagination__page:focus {
+    background: var(--wp--custom--system-ui-list-hover-bg);
+    border-color: var(--wp--custom--system-ui-border-color);
+    transform: scale(1.3);
+}
+
+/* ==========================================================================
+   Navigation Positions
+   ========================================================================== */
+.system-carousel-wrapper {
+    position: relative;
+    --carousel-nav-gap: var(--wp--preset--spacing--20, 0.5rem);
+    --carousel-nav-inset: var(--wp--preset--spacing--30, 1rem);
+    --carousel-button-size: 44px;
+    padding-bottom: 0 !important;
+    margin: 0 auto;
+}
+
+.system-carousel-wrapper:has(.is-system-thumbnail-carousel) {
+    margin: 0 .6rem !important;
+}
+
+.system-carousel-wrapper> :is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi) {
+    margin-top: 0 !important;
+    margin-inline: auto;
+}
+
+.system-carousel-wrapper .system-carousel-nav-buttons {
+    position: absolute !important;
+    inset-inline: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    z-index: 10;
+    pointer-events: none;
+    justify-content: flex-end;
+}
+
+.system-carousel-wrapper .system-carousel-nav-buttons .wp-block-button {
+    pointer-events: auto;
+}
+
+.has-nav-top .system-carousel-wrapper {
+    padding-top: calc(var(--carousel-button-size) + var(--carousel-nav-gap)) !important;
+}
+
+.has-nav-top .system-carousel-nav-buttons {
+    top: 0 !important;
+    bottom: auto !important;
+}
+
+.has-nav-center .system-carousel-nav-buttons {
+    top: calc(50% - ((var(--carousel-button-size, 44px) + var(--carousel-nav-gap, 1rem)) / 2)) !important;
+    bottom: auto !important;
+    inset-inline: var(--carousel-nav-inset) !important;
+    width: auto !important;
+    transform: translateY(-50%) !important;
+    display: flex;
+    justify-content: space-between !important;
+}
+
+.has-nav-center-out .system-carousel-nav-buttons {
+    top: calc(50% - ((var(--carousel-button-size, 44px) + var(--carousel-nav-gap, 1rem)) / 2)) !important;
+    bottom: auto !important;
+    inset-inline: 0 !important;
+    transform: translateY(-50%) !important;
+    display: flex;
+    justify-content: space-between !important;
+}
+
+.has-nav-center-out .system-carousel-wrapper> :is(.is-style-system-carousel,
+    .is-style-system-carousel-multi) {
+    width: calc(100% - ((var(--carousel-button-size) + var(--carousel-nav-gap)) * 2)) !important;
+}
+
+.has-nav-center-out .system-carousel-wrapper>.is-style-system-carousel-auto {
+    width: calc(100% - ((var(--carousel-button-size) + var(--carousel-nav-gap)) * 2) - var(--wp--preset--spacing--40, 2rem) - 0.5rem) !important;
+}
+
+@media (max-width: 599px) {
+    .has-nav-center-out .system-carousel-nav-buttons {
+        top: auto !important;
+        bottom: 0 !important;
+        transform: none !important;
+        justify-content: flex-end !important;
+    }
+
+    .has-nav-center-out .system-carousel-wrapper> :is(.is-style-system-carousel,
+        .is-style-system-carousel-auto,
+        .is-style-system-carousel-multi) {
+        width: auto !important;
+    }
+}
+
+/* ==========================================================================
+   Alignment-Specific Presentation
+   ========================================================================== */
+.alignfull .is-style-system-carousel .wp-block-cover,
+.alignfull .is-style-system-carousel .wp-block-image,
+.alignfull .is-style-system-carousel {
+    border-radius: 0;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   Shared Visual Treatment
+   ========================================================================== */
+.is-style-system-carousel .wp-block-cover,
+.is-style-system-carousel .wp-block-image,
+.is-style-system-carousel-auto .wp-block-image {
+    border: 1px solid var(--wp--preset--color--border-color, rgba(0, 0, 0, 0.1));
+    border-radius: var(--wp--custom--border-radius, 0.375rem);
+    box-shadow: var(--wp--custom--shadow, none);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+:is(.is-style-system-carousel,
+    .is-style-system-carousel-auto,
+    .is-style-system-carousel-multi) {
+    border-radius: var(--wp--custom--border-radius, 0.375rem);
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Generated Navigation Buttons
+   ========================================================================== */
+.system-carousel-wrapper .system-carousel-nav-buttons {
+    gap: var(--carousel-nav-gap, 0.5rem);
+}
+
+.system-carousel-wrapper .splide__arrow {
+    margin: 0;
+}
+
+.system-carousel-wrapper .splide__arrow .wp-block-button__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--carousel-button-size, 44px);
+    height: var(--carousel-button-size, 44px);
+    background: var(--wp--custom--system-ui-bg, var(--wp--preset--color--base, #ffffff));
+    color: var(--wp--custom--system-ui-text, currentColor);
+    border: 1px solid var(--wp--custom--system-ui-border-color, rgba(0,0,0,0.1));
+    border-radius: var(--wp--custom--border-radius, 0.375rem);
+    box-shadow: var(--wp--custom--shadow, 0 1px 3px rgba(0,0,0,0.1));
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.system-carousel-wrapper .splide__arrow .wp-block-button__link:hover {
+    background: var(--wp--custom--system-ui-list-hover-bg, rgba(0,0,0,0.05));
+}
+
+.system-carousel-wrapper .splide__arrow[aria-disabled="true"] .wp-block-button__link,
+.system-carousel-wrapper .splide__arrow[aria-disabled="true"] .wp-block-button__link:hover {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--wp--custom--system-ui-bg, var(--wp--preset--color--base, #ffffff));
+}
+
+.system-carousel-wrapper .splide__arrow .wp-block-button__link svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+}
